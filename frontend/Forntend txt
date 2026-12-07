@@ -1,0 +1,6 @@
+tailwindcss	CSS utility framework
+@tailwindcss/vite	Tailwind CSS integration with Vite
+daisyui	Tailwind CSS component library
+axios	Making HTTP requests to backend APIs
+react-qr-code	Generating QR codes in React components
+qrcode	Generating QR codes as images or data URLs
