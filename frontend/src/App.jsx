@@ -10,10 +10,12 @@ function App() {
   const [shortUrl , setShortUrl] = useState('');
   const [copied , setCopied ] = useState(false);
   const [qrImage , setQrImage] = useState('')
+  const [loading, setLoading] = useState(false);
   
   
   const handelShorten = async ()=>{
-    if(!url) return ;
+    if(!url || loading) return ;
+    setLoading(true);
     try {
       const res = await axios.post(`${API_BASE_URL}/shorturl` , {
         originalurl :url
@@ -27,6 +29,8 @@ function App() {
     } catch (error) {
       console.log(error)
       window.alert(error.response?.data?.message || 'Something went wrong')
+    }finally {
+      setLoading(false);
     }
   }
   const handleCopy = ()=>{
@@ -44,7 +48,7 @@ function App() {
         <input type="text" className="url-input" 
         placeholder="Enter long URL" value={url}
         onChange={(e)=>setUrl(e.target.value)}/>
-        <button onClick={handelShorten} className="btn btn-primary">
+        <button onClick={handelShorten} className="btn btn-primary" disabled={loading}>
          Shorten
         </button>
       </div >
