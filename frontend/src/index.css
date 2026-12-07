@@ -97,6 +97,11 @@ body {
   transform: translateY(1px);
 }
 
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .btn:focus-visible,
 .short-link:focus-visible {
   outline: 3px solid var(--color-focus);
